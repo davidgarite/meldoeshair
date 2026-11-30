@@ -1,6 +1,7 @@
 ---
 import '../styles/global.scss';
-const { title = 'Mel Does Hair' } = Astro.props;
+const { title = 'Mel Does Hair', description = 'Personalized hair extensions in Santa Clarita, CA.' } = Astro.props;
+const schema = {"@context":"https://schema.org","@type":"Service","name":"Personalized hair extensions","serviceType":"Hair extensions","provider":{"@type":"Organization","name":"Mel Does Hair"},"areaServed":["Santa Clarita, CA","Valencia, CA","Saugus, CA"]};
 ---
 <!doctype html>
 <html lang="en">
@@ -9,6 +10,13 @@ const { title = 'Mel Does Hair' } = Astro.props;
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
 <title>{title}</title>
+<meta name="description" content={description} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Mel Does Hair" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </head>
 <body><slot /></body>
 </html>
