@@ -1,14 +1,18 @@
 ---
 import '../styles/global.scss';
 const { title = 'Mel Does Hair', description = 'Personalized hair extensions in Santa Clarita, CA.' } = Astro.props;
-const schema = {"@context":"https://schema.org","@type":"Service","name":"Personalized hair extensions","serviceType":"Hair extensions","provider":{"@type":"Organization","name":"Mel Does Hair"},"areaServed":["Santa Clarita, CA","Valencia, CA","Saugus, CA"]};
+const noindex = Astro.props.noindex ?? false;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://meldoeshair.com');
+const schema = {"@context":"https://schema.org","@type":"Service","name":"Personalized hair extensions","serviceType":"Hair extensions","provider":{"@type":"Organization","name":"Mel Does Hair","url":"https://meldoeshair.com/"},"areaServed":["Santa Clarita, CA","Valencia, CA","Saugus, CA"]};
 ---
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="noindex, nofollow" />
+<meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
+{!noindex && <link rel="canonical" href={canonical.href} />}
+{!noindex && <meta property="og:url" content={canonical.href} />}
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta property="og:title" content={title} />
@@ -16,7 +20,7 @@ const schema = {"@context":"https://schema.org","@type":"Service","name":"Person
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Mel Does Hair" />
 <meta name="twitter:card" content="summary_large_image" />
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+{!noindex && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
 </head>
 <body><slot />
 <div class="mobile-header"><a href="/" aria-label="Mel Does Hair home"><img src="/images/logo.png" alt="Mel Does Hair" width="190" height="64"/></a><button class="mobile-menu-open" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
