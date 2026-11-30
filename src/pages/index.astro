@@ -21,4 +21,14 @@ nav a{font-family:var(--font-body);font-size:15px;font-weight:800;letter-spacing
 .header .nav{width:calc(100% - 2 * clamp(20px, 3vw, 56px));max-width:1600px;margin-inline:auto}
 .brand img{width:220px;height:auto;display:block}.footer-inner .brand img{width:250px}@media(max-width:650px){.brand img{width:160px}.footer-inner .brand img{width:200px}}
 .header,footer{background:#fff}.brand img{width:240px;height:auto}.footer-inner .brand img{width:250px}@media(max-width:650px){.brand img{width:160px}.footer-inner .brand img{width:200px}}
+
+.header .nav{padding-block:20px}
+.header nav{gap:36px}
+nav a,.card-copy a,.text-link,.footer-inner a:not(.brand){position:relative;display:inline-block;width:fit-content;text-decoration:none}
+nav a::after,.card-copy a::after,.text-link::after,.footer-inner a:not(.brand)::after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:2px;background:var(--color-primary);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+nav a:hover,.card-copy a:hover,.text-link:hover,.footer-inner a:not(.brand):hover{text-decoration:none}
+nav a:is(:hover,:focus-visible)::after,.card-copy a:is(:hover,:focus-visible)::after,.text-link:is(:hover,:focus-visible)::after,.footer-inner a:not(.brand):is(:hover,:focus-visible)::after{transform:scaleX(1)}
+@media(max-width:900px){.header .nav{padding-block:16px}.header nav{gap:24px}}
+@media(max-width:650px){.header nav{gap:16px}}
+@media(prefers-reduced-motion:reduce){nav a::after,.card-copy a::after,.text-link::after,.footer-inner a:not(.brand)::after{transition:none}}
 </style>
