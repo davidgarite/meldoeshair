@@ -45,4 +45,9 @@ nav a:is(:hover,:focus-visible)::after,.card-copy a:is(:hover,:focus-visible)::a
 .service-card:is(:hover,:focus-visible) .service-link::after{transform:scaleX(1)}
 @media(hover:hover){#services .cards article:hover{transform:translateY(-7px);box-shadow:0 14px 30px rgba(41,32,27,.14)}.service-card:hover .service-arrow{transform:translateX(5px)}.cards article:nth-child(1) .service-card:hover img{transform:scale(1.05)}.cards article:nth-child(2) .service-card:hover img{transform:scale(1.11)}.cards article:nth-child(3) .service-card:hover img{transform:scale(1.15)}}
 @media(prefers-reduced-motion:reduce){#services .cards article,.service-photo img,.service-arrow,.service-link::after{transition:none}#services .cards article:hover,.service-card:hover .service-arrow{transform:none}.cards article:nth-child(1) .service-card:hover img{transform:none}.cards article:nth-child(2) .service-card:hover img{transform:scale(1.06)}.cards article:nth-child(3) .service-card:hover img{transform:scale(1.10)}}
+
+/* Keep a glimpse of the services section below the full-bleed hero. */
+@media(min-width:901px){.hero-inner{min-height:clamp(480px,calc(100svh - 250px),780px)}#services{padding-top:48px}}
+@media(min-width:651px) and (max-width:900px){.hero-inner{min-height:clamp(440px,calc(100svh - 290px),650px)}#services{padding-top:40px}}
+@media(max-width:650px){.hero-inner{min-height:clamp(420px,calc(100svh - 240px),580px)}#services{padding-top:36px}}
 </style>
