@@ -70,4 +70,13 @@ nav a:is(:hover,:focus-visible)::after,.card-copy a:is(:hover,:focus-visible)::a
 .faq summary:focus-visible{outline:2px solid #806451;outline-offset:-2px}
 @supports(interpolate-size:allow-keywords){.faq details{interpolate-size:allow-keywords}.faq details::details-content{height:0;overflow:hidden;transition:height .35s ease,content-visibility .35s allow-discrete}.faq details[open]::details-content{height:auto}}
 @media(prefers-reduced-motion:reduce){.faq details,.faq summary,.faq-toggle,.faq-toggle::after,.faq details::details-content{transition:none}.faq details[open] .faq-answer{animation:none}}
+
+/* Warm editorial photography behind the consultation banners. */
+.banner{position:relative;isolation:isolate;overflow:hidden;background:#29201b}
+.banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#29201b 12%,rgba(41,32,27,.96) 42%,rgba(41,32,27,.62) 100%),url('/images/hair-extensions.webp') right 42%/cover no-repeat}
+.banner.final::before{background:linear-gradient(90deg,rgba(41,32,27,.65),#29201b 38%,#29201b 62%,rgba(41,32,27,.65)),url('/images/about-extensions.webp') center 45%/cover no-repeat}
+.banner.final::after{content:"✧";display:block;color:#e5c4ad;font-size:32px;line-height:1;margin-top:24px;opacity:.8}
+.banner .container{position:relative}
+.banner .eyebrow{letter-spacing:.16em}
+@media(max-width:650px){.banner::before,.banner.final::before{background-image:linear-gradient(rgba(41,32,27,.86),rgba(41,32,27,.92)),url('/images/hair-extensions.webp');background-position:center}}
 </style>
