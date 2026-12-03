@@ -119,7 +119,24 @@ form?.addEventListener('submit', async (event) => {
    const response = await fetch(form.action, {method:'POST', body:new FormData(form), headers:{Accept:'application/json'}, signal:controller.signal});
    const result = await response.json();
    if (!response.ok || result.success !== true) throw new Error('Submission failed');
-   window.location.assign('/thank-you/');
+   // Analytics must never prevent a successful consultation from completing.
+   try {
+     const analytics = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+     if (typeof analytics === 'function') {
+       let redirected = false;
+       const finish = () => {
+         if (redirected) return;
+         redirected = true;
+         window.location.assign('/thank-you/');
+       };
+       window.setTimeout(finish, 800);
+       analytics('event', 'generate_lead', { event_callback: finish, event_timeout: 800 });
+     } else {
+       window.location.assign('/thank-you/');
+     }
+   } catch {
+     window.location.assign('/thank-you/');
+   }
  } catch (error) {
    status.textContent = 'We could not confirm delivery of your request. Your details are still here. Please wait a moment before trying again.';
    pending = false;
