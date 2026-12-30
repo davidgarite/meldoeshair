@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Contact | Mel Does Hair Santa Clarita" description="Contact Melissa with questions about hair services in Santa Clarita, Valencia and Saugus, CA.">
+<header class="header" id="top"><div class="container nav"><a class="brand" href="/" aria-label="Mel Does Hair home"><img src="/images/logo.png" alt="Mel Does Hair" width="220" height="74" /></a><nav aria-label="Main navigation"><a href="/hair-extensions/">Extensions</a><a href="/services/">Services</a><a href="/about/">About</a><a href="/faqs/">FAQs</a><a href="/contact/" aria-current="page">Contact</a></nav><a class="btn" href="/consultation/">Book a Consultation <span>↗</span></a></div></header><main><section class="section container inner-hero "><div><p class="eyebrow">GET IN TOUCH</p><h1>Contact Melissa.</h1><p>Have a question about hair services or your visit? Send me a message. If you're ready to discuss extensions, you can also <a href="/consultation/">book a consultation</a>.</p></div></section><section class="section container inner-content"><form class="consult-form" action="https://api.web3forms.com/submit" method="POST"><input type="hidden" name="access_key" value="4220c4d6-f639-4a2a-a192-906182431e78" /><input type="hidden" name="subject" value="New Mel Does Hair consultation request — general contact" /><input type="hidden" name="from_name" value="Mel Does Hair" /><input type="hidden" name="redirect" value={new URL("/thank-you/", Astro.site ?? "https://meldoeshair.com").href} /><input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" /><div class="consult-grid"><label>Full name *<input name="name" autocomplete="name" required maxlength="120" /></label><label>Email address *<input type="email" name="email" autocomplete="email" required maxlength="254" pattern={String.raw`[^\s@]+@[^\s@]+\.[^\s@]+`} title="Enter a valid email address, such as name@example.com." aria-describedby="email-error" /><span id="email-error" class="field-error" aria-live="polite" hidden>Please enter a valid email address.</span></label><label>Phone number<input type="tel" name="phone" autocomplete="tel-national" inputmode="numeric" maxlength="14" pattern={String.raw`\([2-9][0-9]{2}\) [2-9][0-9]{2}-[0-9]{4}`} title="Enter a valid 10-digit US phone number." placeholder="(888) 888-8888" /></label><label class="consult-wide">Your message *<textarea name="message" rows="5" required maxlength="3000" placeholder="How can I help?"></textarea></label></div><p class="consult-privacy">Your details are sent through our form delivery provider to respond to your message.</p><button class="btn" type="submit">Send Message →</button><p class="submit-status" role="status" aria-live="polite" hidden></p><p class="consult-note">Sending a message does not confirm an appointment. Please do not include sensitive personal information.</p></form><aside class="salon-location" aria-label="Salon location"><h2>Where to find me</h2><p>Consultations and hair services take place at Salon Studios III in Valencia.</p><address class="salon-address"><strong>Salon Studios III</strong><span>28271 Newhall Ranch Road</span><span>Valencia, CA 91355</span><a href="https://www.google.com/maps/dir/?api=1&destination=Salon%20Studios%20III%2C%2028271%20Newhall%20Ranch%20Road%2C%20Valencia%2C%20CA%2091355" target="_blank" rel="noopener noreferrer">Get directions ↗</a></address></aside></section></main><footer><div class="container footer-inner"><div class="footer-brand-location"><a class="brand" href="/" aria-label="Mel Does Hair home"><img src="/images/logo.png" alt="Mel Does Hair" width="220" height="74" /></a><address class="salon-address"><strong>Salon Studios III</strong><span>28271 Newhall Ranch Road</span><span>Valencia, CA 91355</span><a href="https://www.google.com/maps/dir/?api=1&destination=Salon%20Studios%20III%2C%2028271%20Newhall%20Ranch%20Road%2C%20Valencia%2C%20CA%2091355" target="_blank" rel="noopener noreferrer">Get directions ↗</a></address></div><p>Independent hairstylist · Hair extensions & color · Serving Santa Clarita, Valencia and Saugus, CA</p><a href="#top">Back to top ↑</a></div></footer></BaseLayout><style>
+.header{background:var(--color-background)}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:88px}.brand{text-decoration:none;letter-spacing:.19em;font-size:19px;font-weight:600;line-height:1.2;white-space:nowrap}.brand small{display:block;font-size:9px;letter-spacing:.28em;text-align:center;margin-top:5px}nav{display:flex;gap:24px}nav a{text-decoration:none;font-size:14px;font-weight:600}nav a:hover,.text-link:hover{text-decoration:underline}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#171411;color:white;padding:15px 26px;text-decoration:none;font-family:var(--font-body);font-size:14px;font-weight:600;letter-spacing:0;border-radius:999px;transition:background .25s ease,color .25s ease,transform .3s cubic-bezier(.2,.8,.3,1.4),box-shadow .25s ease}.btn:is(:hover,:focus-visible){transform:translateY(-3px) scale(1.025);box-shadow:0 8px 20px rgba(23,20,17,.18)}.btn:active{transform:translateY(0) scale(.98)}.btn span{transition:transform .25s ease}.btn:hover span{transform:translate(2px,-2px)}.accent:hover{background:#e8dfd6;color:#171411}@media(prefers-reduced-motion:reduce){.btn,.btn span{transition:none}.btn:is(:hover,:focus-visible,:active),.btn:hover span{transform:none}}.btn:hover{background:#654b3d}.light{background:#f5f2ee;color:#171411}.light:hover{background:#e8dfd6}.accent{background:#b58e78;color:#171411}.hero{background:#49372e;color:white}.hero-inner{display:grid;grid-template-columns:1fr 1fr;min-height:540px;align-items:stretch}.hero-copy{align-self:center;padding:70px 30px 70px 0}.hero-copy p:not(.eyebrow){max-width:470px;font-size:18px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;color:#806451;margin-bottom:14px}.hero .eyebrow,.banner .eyebrow{color:#e5c4ad}.photo{display:grid;place-items:center;background:linear-gradient(135deg,#d8c5b6,#a98670);color:#382b23;text-align:center;min-height:200px}.photo span{font-size:10px;letter-spacing:.15em;font-weight:600}.hero-photo{background:linear-gradient(140deg,#80604d,#c5a28b);min-height:420px}.section{padding-block:var(--section-space)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}.cards article{background:white;border-radius:6px;overflow:hidden}.service-photo{aspect-ratio: 4/3}.card-copy{padding:24px}.card-copy h3{font-size:23px}.card-copy a,.text-link{font-size:14px;font-weight:700}.banner{background:#29201b;color:white;padding:64px 0}.banner-inner,.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:24px}.banner p:last-child{margin:0}.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.portrait{min-height:360px;border-radius:6px}.gallery{background:#e8dfd6}.gallery-photo{aspect-ratio:3/4;border-radius:5px}.faq{max-width:850px}.faq details{border-bottom:1px solid #cbbbae;padding:20px 0}.faq summary{font-weight:600;cursor:pointer}.faq details p{margin:12px 0 0}.final{text-align:center}footer{padding:40px 0;font-size:13px}footer p{margin:0}@media(max-width:900px){.nav{flex-wrap:wrap;padding-block:18px;gap:16px}nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;gap:16px}.hero-inner{min-height:0}.about{gap:30px}}@media(max-width:650px){.hero-inner,.about,.cards{grid-template-columns:1fr}.hero-copy{padding:48px 0}.hero-photo{min-height:280px}.banner-inner,.footer-inner{align-items:flex-start;flex-direction:column}.nav .btn{padding:10px;font-size:11px}.brand{font-size:15px}.gallery-photo{aspect-ratio:4/3}}
+.hero{background:linear-gradient(90deg,rgba(23,20,17,.65),rgba(23,20,17,.18) 55%,transparent 80%),url('/images/hero.png') center center / cover no-repeat}.hero-inner{display:flex;align-items:center;min-height:clamp(420px,38vw,650px)}.hero-copy{max-width:570px;padding:70px 0}.hero-copy h1{font-size:clamp(42px,4.5vw,70px)}@media(max-width:650px){.hero{background-position: center,65% center;background-image:linear-gradient(90deg,rgba(23,20,17,.78),rgba(23,20,17,.35)),url('/images/hero.png')}.hero-inner{min-height:480px}.hero-copy{padding:48px 0;max-width:100%}}
+nav a{font-family:var(--font-heading);font-size:16px;font-weight:700;letter-spacing:-.045em;line-height:1.3;transition:color .2s ease}nav a:hover{color:#806451;text-decoration:none}
+.header .nav,.footer-inner{width:calc(100% - 2 * clamp(20px, 3vw, 56px));max-width:1600px;margin-inline:auto}
+.brand img{width:220px;height:auto;display:block}.footer-inner .brand img{width:250px}@media(max-width:650px){.brand img{width:160px}.footer-inner .brand img{width:200px}}
+.header,footer{background:#fff}.brand img{width:240px;height:auto}.footer-inner .brand img{width:250px}@media(max-width:650px){.brand img{width:160px}.footer-inner .brand img{width:200px}}
+
+.header .nav{padding-block:20px}
+.header nav{gap:36px}
+nav a,.card-copy a,.text-link,.footer-inner a:not(.brand){position:relative;display:inline-block;width:fit-content;text-decoration:none}
+nav a::after,.card-copy a::after,.text-link::after,.footer-inner a:not(.brand)::after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:2px;background:var(--color-primary);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+nav a:hover,.card-copy a:hover,.text-link:hover,.footer-inner a:not(.brand):hover{text-decoration:none}
+nav a:is(:hover,:focus-visible)::after,.card-copy a:is(:hover,:focus-visible)::after,.text-link:is(:hover,:focus-visible)::after,.footer-inner a:not(.brand):is(:hover,:focus-visible)::after{transform:scaleX(1)}
+@media(max-width:900px){.header .nav{padding-block:16px}.header nav{gap:24px}}
+@media(max-width:650px){.header nav{gap:16px}}
+@media(prefers-reduced-motion:reduce){nav a::after,.card-copy a::after,.text-link::after,.footer-inner a:not(.brand)::after{transition:none}}
+.service-photo{overflow:hidden;background:#d8c5b6}.service-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.cards article:nth-child(2) .service-photo img{transform:scale(1.06);transform-origin:right center}.cards article:nth-child(3) .service-photo img{transform:scale(1.10);transform-origin:right center}
+
+#services .cards article{transition:transform .3s ease,box-shadow .3s ease}
+.service-card{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none;font-weight:inherit;letter-spacing:inherit;font-family:inherit}
+.service-card .card-copy{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.service-link{display:inline-flex;align-items:center;gap:5px;position:relative;margin-top:auto;font-size:14px;font-weight:700;font-family:var(--font-heading)}
+.service-link::after{content:"";position:absolute;bottom:-5px;left:0;width:100%;height:2px;background:#b58e78;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.service-arrow{transition:transform .25s ease}
+.service-photo img{transition:transform .45s ease}
+#services .cards article:focus-within{outline:2px solid #806451;outline-offset:4px}
+.service-card:is(:hover,:focus-visible) .service-link::after{transform:scaleX(1)}
+@media(hover:hover){#services .cards article:hover{transform:translateY(-7px);box-shadow:0 14px 30px rgba(41,32,27,.14)}.service-card:hover .service-arrow{transform:translateX(5px)}.cards article:nth-child(1) .service-card:hover img{transform:scale(1.05)}.cards article:nth-child(2) .service-card:hover img{transform:scale(1.11)}.cards article:nth-child(3) .service-card:hover img{transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){#services .cards article,.service-photo img,.service-arrow,.service-link::after{transition:none}#services .cards article:hover,.service-card:hover .service-arrow{transform:none}.cards article:nth-child(1) .service-card:hover img{transform:none}.cards article:nth-child(2) .service-card:hover img{transform:scale(1.06)}.cards article:nth-child(3) .service-card:hover img{transform:scale(1.10)}}
+
+/* Keep a glimpse of the services section below the full-bleed hero. */
+@media(min-width:901px){.hero-inner{min-height:clamp(480px,calc(100svh - 250px),780px)}#services{padding-top:48px}}
+@media(min-width:651px) and (max-width:900px){.hero-inner{min-height:clamp(440px,calc(100svh - 290px),650px)}#services{padding-top:40px}}
+@media(max-width:650px){.hero-inner{min-height:clamp(420px,calc(100svh - 240px),580px)}#services{padding-top:36px}}
+.about-visual{margin:0;min-width:0}.about-visual img{display:block;width:100%;aspect-ratio:  6/5;object-fit:cover;object-position:center;border-radius:6px}.about-visual figcaption{font-size:11px;color:#806451;margin-top:8px;text-align:right}@media(max-width:650px){.about-visual img{aspect-ratio:4/3}}
+.gallery-look{margin:0;min-width:0}.gallery-look .gallery-photo{aspect-ratio:3/4;overflow:hidden;border-radius:6px}.gallery-look img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}.gallery-note{font-size:12px;margin-top:16px;color:#665448}@media(hover:hover) and (prefers-reduced-motion:no-preference){.gallery-look:hover img{transform:scale(1.04)}}
+
+.faq details{padding:0;transition:background .25s ease}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;list-style:none;padding:20px 12px;transition:color .25s ease,padding .25s ease}
+.faq summary::-webkit-details-marker{display:none}
+.faq-toggle{position:relative;flex:0 0 30px;height:30px;border-radius:50%;background:#e6dbd1;transition:transform .3s ease,background .3s ease}
+.faq-toggle::before,.faq-toggle::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:2px;background:currentColor;transform:translate(-50%,-50%);border-radius:2px}
+.faq-toggle::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s ease}
+.faq details[open] .faq-toggle{background:#b58e78;color:#171411;transform:rotate(180deg)}
+.faq details[open] .faq-toggle::after{transform:translate(-50%,-50%) rotate(0deg)}
+.faq details[open]{background:#ebe3da}
+.faq .faq-answer{padding:0 64px 22px 28px}@media(max-width:650px){.faq .faq-answer{padding-inline:24px}}
+.faq .faq-answer p{margin:0}
+.faq details[open] .faq-answer{animation:faq-reveal .3s ease both}
+@keyframes faq-reveal{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover){.faq summary:hover{color:#806451;padding-left:18px}.faq summary:hover .faq-toggle{background:#d8c5b6}}
+.faq summary:focus-visible{outline:2px solid #806451;outline-offset:-2px}
+@supports(interpolate-size:allow-keywords){.faq details{interpolate-size:allow-keywords}.faq details::details-content{height:0;overflow:hidden;transition:height .35s ease,content-visibility .35s allow-discrete}.faq details[open]::details-content{height:auto}}
+@media(prefers-reduced-motion:reduce){.faq details,.faq summary,.faq-toggle,.faq-toggle::after,.faq details::details-content{transition:none}.faq details[open] .faq-answer{animation:none}}
+
+/* Warm editorial photography behind the consultation banners. */
+.banner{position:relative;isolation:isolate;overflow:hidden;background:#29201b}
+.banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#29201b 12%,rgba(41,32,27,.96) 42%,rgba(41,32,27,.62) 100%),url('/images/hair-extensions.webp') right 42%/cover no-repeat}
+.banner.final::before{background:linear-gradient(90deg,rgba(41,32,27,.65),#29201b 38%,#29201b 62%,rgba(41,32,27,.65)),url('/images/about-extensions.webp') center 45%/cover no-repeat}
+.banner.final::after{content:"✧";display:block;color:#e5c4ad;font-size:32px;line-height:1;margin-top:24px;opacity:.8}
+.banner .container{position:relative}
+.banner .eyebrow{letter-spacing:.16em}
+@media(max-width:650px){.banner::before,.banner.final::before{background-image:linear-gradient(rgba(41,32,27,.86),rgba(41,32,27,.92)),url('/images/hair-extensions.webp');background-position:center}}
+.banner .btn:is(:hover,:focus-visible),.hero .btn:is(:hover,:focus-visible){color:#fff;background:#654b3d}
+.banner .btn.accent{color:#fff;background:#89634f}.banner .btn.accent:is(:hover,:focus-visible){color:#fff;background:#654b3d}
+
+.inner-hero{display:grid;gap:40px;align-items:center}.inner-hero.with-image{grid-template-columns:1fr 1fr}.inner-hero h1{font-size:clamp(40px,5vw,64px)}.inner-hero img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px}.inner-content{max-width:850px;padding-top:20px}.inner-content h2{font-size:clamp(26px,3vw,36px);margin-top:36px}.inner-content h3{margin-top:24px}.inner-content a:not(.btn){text-decoration:underline}.inner-hero .btn{margin-top:16px}@media(max-width:650px){.inner-hero.with-image{grid-template-columns:1fr}}
+.consult-form{background:#fff;border:1px solid #e4d9d0;border-radius:12px;padding:clamp(20px,4vw,40px);margin-top:24px}.consult-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.consult-form label{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:14px}.consult-form input:not([type=checkbox]),.consult-form select,.consult-form textarea{box-sizing:border-box;width:100%;min-height:48px;padding:12px;border:1px solid #b9a99d;border-radius:8px;background:#faf8f6;color:#292522;font:inherit;font-weight:400}.consult-form textarea{resize:vertical}.consult-form :is(input,select,textarea):focus-visible{outline:2px solid #89634f;outline-offset:2px}.consult-wide{grid-column:1/-1}.consult-form .consult-consent{flex-direction:row;align-items:flex-start;font-weight:400;margin:24px 0}.consult-consent input{accent-color:#89634f;flex-shrink:0;margin-top:4px}.consult-form button{border:0;cursor:pointer;font:inherit}.consult-note{font-size:13px;margin-top:16px}.consult-form [hidden]{display:none}@media(max-width:650px){.consult-grid{grid-template-columns:1fr}}
+
+/* Keep the consultation introduction and form on one aligned reading column. */
+.inner-hero,.inner-content{max-width:850px;margin-inline:auto}.inner-hero{padding-top:clamp(40px,5vw,72px);padding-bottom:24px}.inner-hero p:last-child{margin-bottom:0}.inner-content{padding-top:0;padding-bottom:clamp(48px,6vw,88px)}.inner-content h2:first-child{margin-top:0}.inner-content h2:not(:first-child){margin-top:28px}@media(max-width:650px){.inner-hero{padding-top:36px;padding-bottom:20px}}
+
+.consult-form{margin-top:0;box-shadow:0 12px 40px rgba(41,32,27,.05)}.inner-hero p:not(.eyebrow){max-width:740px}.consult-form button{min-height:48px}@media(max-width:650px){.consult-form button{width:100%}}
+
+.consult-form select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23292522' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:18px 18px}
+@media(forced-colors:active){.consult-form select{appearance:auto;background-image:none}}
+
+.consult-privacy{font-size:12px;margin:20px 0;color:#665448}
+.consult-form button[disabled]{opacity:.75;cursor:wait}.consult-form button[aria-busy="true"]::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:10px;vertical-align:middle;animation:consult-spin .8s linear infinite}.submit-status{font-size:14px;margin-top:14px;color:#654b3d}@keyframes consult-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.consult-form button[aria-busy="true"]::before{animation:none}}
+.consult-form input[aria-invalid="true"]{border-color:#b42318;background:#fff5f5}.consult-form input[aria-invalid="true"]:focus-visible{outline-color:#b42318}.field-error{color:#b42318;font-size:12px;font-weight:500}
+</style>
+
+
+<script>
+const form = document.querySelector<HTMLFormElement>('.consult-form');
+const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+const status = form?.querySelector<HTMLElement>('.submit-status');
+let pending = false;
+const email = form?.querySelector<HTMLInputElement>('input[name="email"]');
+const emailError = form?.querySelector<HTMLElement>('#email-error');
+const phone = form?.querySelector<HTMLInputElement>('input[name="phone"]');
+function validateEmail(showEmpty = false) {
+  if (!email || !emailError) return;
+  email.setCustomValidity('');
+  const invalid = (showEmpty || email.value.length > 0) && !email.validity.valid;
+  email.setAttribute('aria-invalid', String(invalid));
+  emailError.hidden = !invalid;
+  if (invalid) email.setCustomValidity('Please enter a valid email address.');
+}
+email?.addEventListener('input', () => validateEmail());
+email?.addEventListener('blur', () => validateEmail());
+email?.addEventListener('invalid', () => validateEmail(true));
+function formatPhone() {
+  if (!phone) return;
+  phone.setCustomValidity('');
+  let digits = phone.value.replace(/\D/g, '');
+  if (digits.length === 11 && digits.startsWith('1')) digits = digits.slice(1);
+  digits = digits.slice(0, 10);
+  phone.value = digits.length <= 3 ? digits : digits.length <= 6 ? '(' + digits.slice(0, 3) + ') ' + digits.slice(3) : '(' + digits.slice(0, 3) + ') ' + digits.slice(3, 6) + '-' + digits.slice(6);
+}
+phone?.addEventListener('input', formatPhone);
+phone?.addEventListener('change', formatPhone);
+phone?.addEventListener('invalid', () => {
+  phone.setCustomValidity('Please enter a valid 10-digit US phone number.');
+});
+form?.addEventListener('submit', async (event) => {
+ event.preventDefault();
+ if (pending || !form || !button || !status) return;
+ pending = true;
+ button.disabled = true;
+ button.setAttribute('aria-busy','true');
+ button.textContent = 'Sending your request…';
+ status.hidden = false;
+ status.textContent = 'Please wait while your request is sent.';
+ const controller = new AbortController();
+ const timer = window.setTimeout(() => controller.abort(), 20000);
+ try {
+   const response = await fetch(form.action, {method:'POST', body:new FormData(form), headers:{Accept:'application/json'}, signal:controller.signal});
+   const result = await response.json();
+   if (!response.ok || result.success !== true) throw new Error('Submission failed');
+   status.textContent = 'Thank you! Your message has been sent.';
+   form.reset();
+   button.textContent = 'Message sent';
+   button.removeAttribute('aria-busy');
+ } catch (error) {
+   status.textContent = 'We could not confirm delivery of your request. Your details are still here. Please wait a moment before trying again.';
+   pending = false;
+   button.disabled = false;
+   button.removeAttribute('aria-busy');
+   button.textContent = 'Send Message →';
+ } finally { window.clearTimeout(timer); }
+});
+window.addEventListener('pageshow', () => { pending = false; if(button){button.disabled=false;button.removeAttribute('aria-busy');button.textContent='Send Message →';}if(status)status.hidden=true; });
+</script>
